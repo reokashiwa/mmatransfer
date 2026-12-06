@@ -1,0 +1,20 @@
+# Emacs backup files
+*~
+
+# Emacs auto-save files
+\#*#
+
+# Emacs lock files
+.#*
+
+# Diff files
+*.diff
+
+# Ruby environment
+.ruby-version
+
+# Checksum files
+*.md5
+
+# Generated data files
+*.tsv
