@@ -10,10 +10,21 @@ OPTS = Hash.new
 OPTS[:target] = Array.new
 OPTS[:indexfile] = "index.db"
 OPTS[:configfile] = "conf.yaml"
+OPTS[:mode] = "index"
 opt.on('-f VAL', '--target-file VAL') {|v| OPTS[:filename] = v}
 opt.on('-d VAL', '--target-directory VAL') {|v| OPTS[:target] << v }
 opt.on('-i VAL', '--indexfile VAL') {|v| OPTS[:indexfile] = v}
 opt.on('-c VAL', '--configfile VAL') {|v| OPTS[:configfile] = v}
+opt.on('-m MODE', '--mode MODE',
+       %w[index copy transfer],
+       'Operation mode (default: index)') do |v|
+  OPTS[:mode] = v
+end
+
+opt.on('-h', '--help', 'Show this help message') do
+  puts opt
+  exit(0)
+end
 opt.parse!(ARGV)
 
 target_directories = Array.new
@@ -22,14 +33,36 @@ OPTS[:target].each{|directory_name|
 }
 
 CONF = YAML.load_file(OPTS[:configfile])
+case OPTS[:mode]
+when "copy"
+  unless %w[CP CopyItem WINCP].include?(CONF["TRANSFER_METHOD"])
+    abort "Invalid TRANSFER_METHOD for copy mode."
+  end
+when "transfer"
+  unless CONF["TRANSFER_METHOD"] == "GSISCP"
+    abort "Invalid TRANSFER_METHOD for transfer mode."
+  end
+end
+
+def process_file(filename)
+  digest = get_digest(filename)
+
+  case OPTS[:mode]
+  when "index"
+    # Nothing more to do.
+  when "copy", "transfer"
+    mmatransfer(digest, filename)
+  end
+
+  return digest
+end
 
 def recursive_glob(directory_name)
   p directory_name
   Dir.glob(directory_name) {|filename|
     p filename
     if /\.mpg/ =~ filename || /\.ts/ =~ filename || /\.m2ts/ =~ filename
-      digest = get_digest(filename) 
-      mmatransfer(digest, filename)
+			process_file(filename)
     end
   }
 end
@@ -185,7 +218,7 @@ end
 if target_directories.empty? && OPTS[:filename] == nil
   p "target directory must be specified."
   exit(0)
-elsif 
+else
   target_directories.each{|directory_name|
     recursive_glob(directory_name)
   }
