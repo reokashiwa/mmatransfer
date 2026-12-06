@@ -24,12 +24,12 @@ OPTS[:target].each{|directory_name|
 CONF = YAML.load_file(OPTS[:configfile])
 
 def recursive_glob(directory_name)
-  filenames = Dir.glob(directory_name)
-  filenames.each{|filename|
-    recursive_glob(filename + "/*") if File.ftype(filename) == "directory"
-    if /\.mpg/ =~ filename || /\.ts/ =~ filename
+  p directory_name
+  Dir.glob(directory_name) {|filename|
+    p filename
+    if /\.mpg/ =~ filename || /\.ts/ =~ filename || /\.m2ts/ =~ filename
       digest = get_digest(filename) 
-      #mmatransfer(digest, filename)
+      mmatransfer(digest, filename)
     end
   }
 end
@@ -96,7 +96,7 @@ def mmatransfer(digest, filename)
   when "CP"
     destination_filename = CONF["CP_DESTINATION_PATH"] + "/" + digest
     dstFileExist = FileTest.exist?(destination_filename)
-    exec_command = CONF["CP_PATH"] + ' -a "' + filename + '" "' + destination_filename + '"'
+    exec_command = "cp -a" + ' "' + filename + '" "' + destination_filename + '"'
   when "GSISCP"
     exec_command = CONF["GSISSH_PATH"] + " -p " + CONF["GSISSH_PORT"].to_s + 
                    " " + CONF["GSISSH_HOST"] + " ls -l " + CONF["DST_DIR"] +
@@ -107,6 +107,14 @@ def mmatransfer(digest, filename)
     exec_command = CONF["GSISCP_PATH"] + " -P " + CONF["GSISSH_PORT"].to_s +
                    ' "' + filename + '" ' + 
                    CONF["GSISSH_HOST"] + ":" + CONF["DST_DIR"] + "/" + digest
+  when "CopyItem"
+    destination_filename = CONF["CopyItem_DESTINATION_PATH"] + "\\" + digest
+    dstFileExist = FileTest.exist?(destination_filename)
+    exec_command = "Copy-Item" + ' "' + filename + '" "' + destination_filename + '"'
+  when "WINCP"
+    destination_filename = CONF["WINCP_DESTINATION_PATH"] + "\\" + digest
+    dstFileExist = FileTest.exist?(destination_filename)
+    exec_command = "copy " + ' "' + filename.gsub('/', '\\') + '" "' + destination_filename.gsub('/', '\\') + '"'
   end
 
   if dstFileExist
