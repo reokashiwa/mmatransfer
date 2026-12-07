@@ -1,7 +1,7 @@
 #/bin/sh
 
 NKF=/opt/local/bin/nkf
-RUBY=/Users/reo/.rbenv/shims/ruby
+RUBY="${RUBY:-ruby}"
 
 rm index_sorted.tsv
 rm \#index_sorted.tsv\#

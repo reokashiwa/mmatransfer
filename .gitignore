@@ -21,3 +21,28 @@
 
 # Generated database and index files
 /index/
+
+/index.db
+
+# Legacy archive databases
+/index.org/
+/index_win/
+
+# PStore databases
+*.db
+*.db.org
+
+# Site-specific configuration
+/conf.yaml
+/yaml/
+
+# Legacy operational data
+/openssl.dat
+/sort
+/sort.uniq
+/notification.txt
+/periodically_check.txt
+
+# Swap files
+*.swp
+*.swo
