@@ -4,7 +4,7 @@ MMAtransfer
 Overview
 
 * mmatransfer.rb - transfer massive media files from a local storage system to a remote storage service.
-* pstore.rb - show contents of a specified database.
+* mmadb.rb - show contents of a specified database.
 * delstore.rb - delete a value from a specified database.
 
 ## Description

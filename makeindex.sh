@@ -18,7 +18,7 @@ done
 for i in `seq 1 9`
 do
     if [ ! -e index/index_HDD0$i.tsv ]; then
-	${RUBY} ./pstore.rb -t -i index/index_HDD0$i.db > index/index_HDD0$i.tsv
+	${RUBY} ./mmadb.rb -t -i index/index_HDD0$i.db > index/index_HDD0$i.tsv
     fi
     ${NKF} --ic=UTF-8-MAC --oc=UTF-8 index/index_HDD0$i.tsv >> index_sorted.tsv
 done
@@ -26,7 +26,7 @@ done
 for i in `seq 10 49` 
 do
     if [ ! -e index/index_HDD$i.tsv ]; then
-	${RUBY} ./pstore.rb -t -i index/index_HDD$i.db > index/index_HDD$i.tsv
+	${RUBY} ./mmadb.rb -t -i index/index_HDD$i.db > index/index_HDD$i.tsv
     fi
     ${NKF} --ic=UTF-8-MAC --oc=UTF-8 index/index_HDD$i.tsv >> index_sorted.tsv
 done
@@ -34,7 +34,7 @@ done
 for i in `seq 50 52` 
 do
     if [ ! -e index/index_HDD${i}_2K.tsv ]; then
-	${RUBY} ./pstore.rb -t -i index/index_HDD${i}_2K.db > index/index_HDD${i}_2K.tsv
+	${RUBY} ./mmadb.rb -t -i index/index_HDD${i}_2K.db > index/index_HDD${i}_2K.tsv
     fi
     ${NKF} --ic=UTF-8-MAC --oc=UTF-8 index/index_HDD${i}_2K.tsv >> index_sorted.tsv
 done
