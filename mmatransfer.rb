@@ -223,8 +223,6 @@ else
     recursive_glob(directory_name)
   }
   if OPTS[:filename] != nil
-    filename = OPTS[:filename]
-    digest = get_digest(filename) 
-    mmatransfer(digest, filename)
+    process_file(OPTS[:filename])
   end
 end
